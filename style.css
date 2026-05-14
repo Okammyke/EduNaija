@@ -1,0 +1,210 @@
+body {
+    margin: 0;
+    font-family: arial;
+    background-color: aqua;
+}
+/*HEADER*/
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    background: #002244;
+    color: rgb(231, 247, 9);
+}
+nav a {
+    color: rgb(210, 224, 8);
+    margin-left: 15px;
+    text-decoration: none;
+}
+/*HERO*/
+.hero {
+    text-align: center;
+    padding: 40px;
+    background: #41d1e4;
+}
+/*POST*/
+.posts {
+    padding: 20px;
+}
+.post {
+    background: rgb(29, 21, 51);
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid rgb(19, 16, 61);
+}
+/*CATEGORIES*/
+.categories {
+    background: #69c090;
+    padding: 20px;
+}
+.lesson {
+    padding: 20px;
+    max-width: 800px;
+    margin: auto;
+}
+.lesson h2 {
+    color: #d8db0c;
+}
+/* MAIN LAYOUT */
+.main-container {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* POSTS AREA */
+.posts {
+    flex: 3;
+}
+
+/* SIDEBAR */
+.sidebar {
+    flex: 1;
+    background: rgb(100, 187, 100);
+    padding: 15px;
+}
+
+/* POST CARD IMPROVEMENT */
+.post {
+    background: rgb(100, 187, 100);
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    transition: 0.3s;
+}
+.post:hover {
+    transform: scale(1.02);
+}
+.subjects {
+    padding: 20px;
+}
+.subject-card {
+    background: rgb(100, 192, 138);
+    padding: 20px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+}
+.quiz {
+    padding: 20px;
+    max-width: 600px;
+    margin: auto;
+    text-align: center;
+}
+#options div {
+    background: #4ec981;
+    color: white;
+    padding: 10px;
+    margin: 10px 0;
+    cursor: pointer;
+    transition: 0.3s;
+}
+#options div:hover {
+    background: #5eaf5b;
+}
+#options div.correct {
+    background-color: green;
+    color: white;
+}
+#options div.wrong {
+    background-color: red;
+    color: white;
+}
+button {
+    padding: 10px 20px;
+    margin-top: 10px;
+    background: #002244;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #47a764;
+}
+
+.container {
+    width: 95%;
+    margin: auto;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    background: #004080;
+    color: white;
+    padding: 10px;
+}
+
+.main {
+    display: flex;
+    margin-top: 10px;
+}
+
+.question-section {
+    flex: 3;
+    background: white;
+    padding: 20px;
+}
+
+.palette {
+    flex: 1;
+    background: #eee;
+    padding: 10px;
+}
+
+#options div {
+    background: #ddd;
+    padding: 10px;
+    margin: 5px 0;
+    cursor: pointer;
+}
+
+#options div.selected {
+    background: green;
+    color: white;
+}
+
+.buttons button {
+    margin: 5px;
+}
+
+#navGrid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+}
+
+.nav-item {
+    padding: 10px;
+    text-align: center;
+    background: #ccc;
+    cursor: pointer;
+}
+
+.nav-item.current {
+    background: rgb(33, 201, 97);
+    color: rgb(83, 210, 241);
+}
+
+.nav-item.answered {
+    background: green;
+    color: white;
+}
+
+.nav-item.flagged {
+    background: orange;
+    color: white;
+}
+
+.progress {
+    height: 10px;
+    background: #ddd;
+}
+
+#progressBar {
+    height: 10px;
+    background: green;
+    width: 100%;
+}

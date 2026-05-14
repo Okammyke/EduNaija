@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin</title>
+
+  <style>
+    body { margin:0; display:flex; font-family:Arial; }
+    .sidebar { width:200px; background:#004080; color:white; padding:20px; }
+    .sidebar button { width:100%; margin:10px 0; padding:10px; }
+    .main { flex:1; padding:20px; background:#f4f6f9; }
+    input, select { width:100%; padding:10px; margin:5px 0; }
+    .card { background:white; padding:20px; border-radius:10px; margin-bottom:20px; }
+  </style>
+</head>
+<body>
+
+<div class="sidebar">
+  <h3>Admin</h3>
+  <button onclick="showAdd()">Add Question</button>
+  <button onclick="logout()">Logout</button>
+</div>
+
+<div class="main">
+
+  <div class="card">
+    <h3>Add Question</h3>
+
+    <select id="subject">
+      <option value="math">Math</option>
+      <option value="english">English</option>
+      <option value="physics">Physics</option>
+      <option value="biology">Biology</option>
+    </select>
+
+    <input id="question" placeholder="Question">
+    <input id="opt1" placeholder="Option A">
+    <input id="opt2" placeholder="Option B">
+    <input id="opt3" placeholder="Option C">
+    <input id="opt4" placeholder="Option D">
+    <input id="answer" placeholder="Correct Answer">
+
+    <button onclick="addQuestion()">Save</button>
+  </div>
+
+</div>
+
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+<script>
+    firebase.auth().onAuthStateChanged(user => {
+if(!user){
+    window.location.href = "login.html";
+} else {
+    if(user.email !== "admin@gmail.com"){
+        alert("Access denied");
+        window.location.href = "quiz.html";
+    }
+}
+})
+const firebaseConfig = {
+    apiKey: "AIzaSyCrQuU3Rb4HAZGXWtHW_mPdTqd9cgv0dQs",
+  authDomain: "edunaija-5b77b.firebaseapp.com",
+  projectId: "edunaija-5b77b",
+  storageBucket: "edunaija-5b77b.firebasestorage.app",
+  messagingSenderId: "792517724167",
+  appId: "1:792517724167:web:09ee04246a0d40080d02a2",
+  measurementId: "G-2B7NCRZ52D"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+function addQuestion(){
+  const subject = subject.value;
+  const question = document.getElementById("question").value;
+  const options = [opt1.value, opt2.value, opt3.value, opt4.value];
+  const answer = document.getElementById("answer").value;
+
+  if(!question || options.includes("") || !answer){
+    alert("Fill all fields"); return;
+  }
+
+  db.collection("questions").add({
+    subject, question, options, answer
+  });
+
+  alert("Saved!");
+}
+
+function logout(){
+  localStorage.clear();
+  window.location.href = "login.html";
+}
+
+function logout(){
+    firebase.auth().signOut().then(()=>
+{
+    window.location.href = "login.html";
+});
+}
+
+<button onclick="logout()">Logout</button>
+
+</script>
+
+</body>
+</html>
